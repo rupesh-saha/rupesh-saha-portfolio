@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rupesh Saha | Personal Portfolio
 
-## Getting Started
+A bold, modern, and high-performance personal portfolio showcasing my projects, skills, and experience as a Full-Stack Developer. Built with modern web technologies, focusing on clean aesthetics, smooth micro-animations, and responsive design.
 
-First, run the development server:
+![Portfolio Preview](public/og-image.jpg)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌐 Live Demo
+[https://rupesh-saha.vercel.app](https://rupesh-saha.vercel.app)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: [Next.js](https://nextjs.org/) (App Router, React)
+- **Styling**: Vanilla CSS, Tailwind CSS (if applicable) & Brutalist/Neo-brutalist UI components
+- **Animations**: [GSAP](https://gsap.com/) (GreenSock Animation Platform)
+- **Deployment**: [Vercel](https://vercel.com/)
+- **Icons**: [Lucide React](https://lucide.dev/) & [React Icons](https://react-icons.github.io/react-icons/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Getting Started
 
-## Learn More
+To run this project locally, follow these steps:
 
-To learn more about Next.js, take a look at the following resources:
+### Prerequisites
+Make sure you have Node.js and npm (or yarn/pnpm/bun) installed on your machine.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/rupesh-saha/rupesh-saha-portfolio.git
+   cd rupesh-saha-portfolio
+   ```
 
-## Deploy on Vercel
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or yarn install
+   # or pnpm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   # or yarn dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Open in browser:**
+   Open [http://localhost:3000](http://localhost:3000) to view it in the browser. The page will automatically reload when you make changes.
+
+## 🎯 Key Features
+
+- **SEO Optimized**: Fully configured canonical URLs, JSON-LD structured data, and Open Graph tags.
+- **Anti-Scraping Security**: Personal contact details (phone, WhatsApp) are obfuscated from static HTML to prevent bot scraping and spam.
+- **GSAP Animations**: Smooth scroll-triggered reveals and interactive micro-animations for an engaging user experience.
+- **Responsive Layout**: Fluid design that works beautifully across mobile, tablet, and desktop screens.
+
+## 📫 Contact
+
+- **Email:** saharupesh291@gmail.com
+- **LinkedIn:** [Rupesh Saha](https://www.linkedin.com/in/rupesh-saha/)
+- **GitHub:** [@rupesh-saha](https://github.com/rupesh-saha)
