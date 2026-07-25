@@ -17,7 +17,7 @@ export function Education() {
       degree: "B.Sc. (Engineering), Computer Science & Engineering",
       institution: "BRAC University",
       period: "2025 - Present",
-      description: "Focusing on Full-Stack Web Development in Year 1. Planning to dive into Python, DSA, and AI/ML from Year 2. Actively building real-world projects and preparing for hackathons.",
+      description: "Established a strong foundation in Full-Stack Web Development. Currently in Year 2, actively diving into Python, Data Structures & Algorithms (DSA), and AI/ML. Building real-world projects and participating in hackathons.",
       award: null,
     },
     {
