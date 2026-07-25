@@ -1,6 +1,7 @@
 "use client";
 
 import { siteConfig } from "@/data/config";
+import { ObfuscatedContact } from "@/components/ui/RevealContact";
 import { Send } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook } from "react-icons/fa";
 import { useRef, useState } from "react";
@@ -190,12 +191,8 @@ export function Contact() {
               <a href={`mailto:${siteConfig.universityEmail}`} className="block text-sm xl:text-base font-bold mb-4 hover:text-primary-teal transition-colors opacity-80">
                 {siteConfig.universityEmail}
               </a>
-              <a href={`tel:${siteConfig.phone}`} className="block text-xl font-bold font-mono hover:text-primary-teal transition-colors">
-                {siteConfig.phone}
-              </a>
-              <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="block text-lg font-bold font-mono hover:text-primary-teal transition-colors mt-2 opacity-80">
-                WhatsApp Me
-              </a>
+              <ObfuscatedContact type="phone" showText className="block text-lg font-bold font-mono text-left bg-border-ink text-paper px-3 py-1 neo-border hover:bg-primary-teal transition-colors mt-2" />
+              <ObfuscatedContact type="whatsapp" showText className="block text-lg font-bold font-mono text-left bg-border-ink text-paper px-3 py-1 neo-border hover:bg-primary-teal transition-colors mt-2 opacity-80" />
             </div>
 
             <div className="contact-info-block bg-bg-light text-border-ink p-8 neo-border shadow-[8px_8px_0_rgba(0,0,0,1)] rotate-1 hover:rotate-0 transition-transform">

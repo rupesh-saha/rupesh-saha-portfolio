@@ -1,6 +1,7 @@
 import { siteConfig } from "@/data/config";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ObfuscatedContact } from "@/components/ui/RevealContact";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -52,12 +53,12 @@ export function Footer() {
                 <a href={`mailto:${siteConfig.email}`} className="font-mono font-bold text-lg uppercase flex items-center gap-1 hover:text-primary-teal hover:-translate-y-1 transition-transform w-fit break-all">
                   Email <ArrowUpRight size={18} />
                 </a>
-                <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="font-mono font-bold text-lg uppercase flex items-center gap-1 hover:text-primary-teal hover:-translate-y-1 transition-transform w-fit">
+                <ObfuscatedContact type="whatsapp" className="font-mono font-bold text-lg uppercase flex items-center gap-1 hover:text-primary-teal hover:-translate-y-1 transition-transform w-fit">
                   WhatsApp <ArrowUpRight size={18} />
-                </a>
-                <a href={`tel:${siteConfig.phone}`} className="font-mono font-bold text-lg uppercase flex items-center gap-1 hover:text-primary-teal hover:-translate-y-1 transition-transform w-fit">
+                </ObfuscatedContact>
+                <ObfuscatedContact type="phone" className="font-mono font-bold text-lg uppercase flex items-center gap-1 hover:text-primary-teal hover:-translate-y-1 transition-transform w-fit">
                   Direct Call <ArrowUpRight size={18} />
-                </a>
+                </ObfuscatedContact>
              </div>
            </div>
            

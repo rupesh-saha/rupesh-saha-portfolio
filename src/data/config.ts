@@ -3,8 +3,7 @@ export const siteConfig = {
   designation: "MERN Stack Developer & CSE Undergrad",
   email: "saharupesh291@gmail.com",
   universityEmail: "rupesh.saha@g.bracu.ac.bd",
-  phone: "+880 184 322 9328",
-  whatsapp: "https://wa.me/8801843229328",
+  // Phone and WhatsApp are handled via ObfuscatedLink to prevent scraping
   resumeUrl: "/resume.pdf", // Placeholder
   socials: {
     github: "https://github.com/rupesh-saha",

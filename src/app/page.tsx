@@ -13,8 +13,8 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Rupesh Saha",
-    url: "https://rupeshsaha.com",
-    image: "https://rupeshsaha.com/og-image.jpg",
+    url: "https://rupesh-saha.vercel.app",
+    image: "https://rupesh-saha.vercel.app/og-image.jpg",
     jobTitle: "Full-Stack Developer",
     worksFor: {
       "@type": "Organization",
