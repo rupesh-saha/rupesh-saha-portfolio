@@ -74,8 +74,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${archivo.variable} ${workSans.variable} ${jetbrains.variable} scroll-smooth`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col font-body">
+      <body className="min-h-screen flex flex-col font-body" suppressHydrationWarning>
         <SecurityProvider />
         <SmoothScrollProvider>
           {children}
