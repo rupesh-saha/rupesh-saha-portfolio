@@ -95,40 +95,44 @@ export function Hero() {
       </div>
 
       {/* RIGHT SIDE: Floating Avatar */}
-      <div className="w-full md:w-[45%] flex items-center justify-center relative order-1 md:order-2 h-[400px] md:h-auto">
+      <div className="w-full md:w-[45%] flex items-center justify-center relative order-1 md:order-2 h-[400px] md:h-auto mt-12 md:mt-0">
         
-        {/* The Frame */}
-        <div className="hero-avatar relative w-[280px] h-[320px] md:w-[380px] md:h-[450px] bg-[#fb8500] neo-border shadow-[12px_12px_0_rgba(0,0,0,1)] rounded-[40px] rounded-br-[120px] rounded-tl-[100px] flex items-end justify-center overflow-hidden group">
-           {/* eslint-disable-next-line @next/next/no-img-element */}
-           <img 
-             src="/avatar.png" 
-             alt="Rupesh Saha" 
-             className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 object-top"
-             onError={(e) => {
-               e.currentTarget.style.display = 'none';
-               if (e.currentTarget.parentElement) {
-                 e.currentTarget.parentElement.innerHTML = '<span class="text-[150px] font-black text-white self-center">R</span>';
-               }
-             }}
-           />
+        {/* The Frame - Simple Pop-Out Design */}
+        <div className="relative w-[280px] h-[350px] md:w-[350px] md:h-[450px] flex items-end justify-center group mt-16 md:mt-8">
+           
+           {/* Solid Background Shape */}
+           <div className="absolute bottom-0 w-full h-[80%] md:h-[85%] bg-[#2c7599] border-[6px] border-border-ink shadow-[16px_16px_0_rgba(0,0,0,1)] rounded-[40px]"></div>
+           
+           {/* The Image (Pops out of the top, permanently B&W) */}
+           <div className="relative z-10 w-[115%] md:w-[120%] h-full flex items-end justify-center pointer-events-none">
+             {/* eslint-disable-next-line @next/next/no-img-element */}
+             <img 
+               src="/rupesh.png" 
+               alt="Rupesh Saha" 
+               className="w-full h-auto object-contain object-bottom grayscale contrast-125"
+               onError={(e) => {
+                 e.currentTarget.style.display = 'none';
+               }}
+             />
+           </div>
         </div>
 
-        {/* Floating Stickers */}
-        <div className="sticker-1 absolute top-[10%] left-[10%] md:left-[5%] bg-accent-mint neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] p-4 rounded-xl rotate-[-12deg] z-30">
-          <Code size={40} className="text-border-ink" />
+        {/* Floating Stickers (Positioned relative to the whole right column) */}
+        <div className="sticker-1 absolute top-[5%] left-[5%] md:left-[-5%] bg-primary-teal neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] p-4 rounded-xl rotate-[-12deg] z-30">
+          <Code size={40} className="text-white" />
         </div>
         
-        <div className="sticker-2 absolute top-[30%] right-[10%] md:right-[0%] bg-[#ffb703] neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] p-3 rounded-full rotate-[15deg] z-30">
+        <div className="sticker-2 absolute top-[20%] right-[0%] md:right-[-10%] bg-[#ffb703] neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] p-3 rounded-full rotate-[15deg] z-30">
           <Eye size={36} className="text-border-ink" />
         </div>
         
-        <div className="sticker-3 absolute bottom-[15%] left-[5%] md:left-[-5%] bg-primary-teal neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] p-4 rounded-2xl rotate-[-5deg] z-30">
+        <div className="sticker-3 absolute bottom-[10%] left-[0%] md:left-[-15%] bg-[#fb8500] neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] p-4 rounded-2xl rotate-[-5deg] z-30">
           <Zap size={40} className="text-white" />
         </div>
 
         {/* Available for work pill */}
-        <div className="absolute bottom-6 right-10 md:right-4 bg-accent-mint text-border-ink neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] px-4 py-2 rounded-full font-bold font-mono text-sm flex items-center gap-2 z-40 rotate-[-2deg]">
-          <span className="w-2 h-2 bg-white rounded-full animate-pulse border border-border-ink"></span>
+        <div className="absolute bottom-10 right-4 md:right-[-20px] bg-white text-border-ink neo-border shadow-[4px_4px_0_rgba(0,0,0,1)] px-4 py-2 rounded-full font-bold font-mono text-sm flex items-center gap-2 z-40 rotate-[-2deg]">
+          <span className="w-2 h-2 bg-accent-mint rounded-full animate-pulse border border-border-ink"></span>
           Let's Collaborate
         </div>
 

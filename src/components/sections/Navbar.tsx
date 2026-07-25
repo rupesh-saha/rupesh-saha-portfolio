@@ -34,7 +34,7 @@ export function Navbar() {
       <header className="w-full bg-transparent z-50 pt-6 pb-2 relative">
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="font-heading font-black text-2xl uppercase tracking-tighter text-border-ink">
-            {siteConfig.name.split(" ")[0]}
+            {siteConfig.name.split(" ")[0]} <span className="text-primary-teal">{siteConfig.name.split(" ")[1]}</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -69,7 +69,7 @@ export function Navbar() {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)" }}
             animate={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)" }}
             exit={{ opacity: 0, clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)" }}

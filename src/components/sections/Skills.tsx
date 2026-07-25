@@ -30,9 +30,9 @@ export function Skills() {
     <section id="skills" ref={container} className="py-24 bg-bg-light">
       <div className="container mx-auto px-4 max-w-6xl">
         <h2 className="text-5xl md:text-7xl font-black uppercase mb-12 text-center">Tech Stack</h2>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-auto md:auto-rows-[160px]">
-          
+
           {/* Main Skills (Bigger) */}
           <BentoCard className="bento-item" colSpan={2} rowSpan={2} colorClass="bg-primary-teal text-white">
             <h3 className="text-3xl font-black uppercase mb-4">Frontend Engineering</h3>
@@ -63,7 +63,7 @@ export function Skills() {
               ))}
             </div>
           </BentoCard>
-          
+
           <BentoCard className="bento-item" colSpan={1} rowSpan={1} colorClass="bg-paper text-black justify-between">
             <h3 className="text-xl font-bold uppercase">Web Fundamentals</h3>
             <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export function Skills() {
 
           <BentoCard className="bento-item" colSpan={2} rowSpan={1} colorClass="bg-primary-dark text-white justify-between flex-row items-center gap-4">
             <div className="w-1/3">
-              <h3 className="text-xl font-bold uppercase">Data & Vis</h3>
+              <h3 className="text-xl font-bold uppercase">Data & Visuals</h3>
             </div>
             <div className="flex flex-wrap gap-2 w-2/3">
               {['Pandas', 'NumPy', 'Chart.js'].map(skill => (
@@ -88,14 +88,14 @@ export function Skills() {
           <BentoCard className="bento-item" colSpan={2} rowSpan={1} colorClass="bg-bg-light text-black justify-between">
             <h3 className="text-xl font-bold uppercase mb-2">Design & 3D</h3>
             <div className="flex flex-wrap gap-2">
-               {['Adobe Photoshop', 'Adobe Illustrator', 'Canva', 'Blender'].map(skill => (
+              {['Adobe Photoshop', 'Adobe Illustrator', 'Canva', 'Blender'].map(skill => (
                 <span key={skill} className="px-2 py-1 text-xs border-2 border-black bg-paper font-mono font-bold">{skill}</span>
               ))}
             </div>
           </BentoCard>
 
           <BentoCard className="bento-item" colSpan={2} rowSpan={1} colorClass="bg-border-ink text-white flex-row items-center justify-between">
-            <h3 className="text-xl font-bold uppercase">Version Control & PM</h3>
+            <h3 className="text-xl font-bold uppercase">Version Control & NPM</h3>
             <div className="flex gap-2">
               {['Git', 'GitHub', 'npm'].map(skill => (
                 <span key={skill} className="px-2 py-1 text-xs border-2 border-white font-mono">{skill}</span>
