@@ -1,6 +1,6 @@
 "use client";
-
 import { siteConfig } from "@/data/config";
+import Image from "next/image";
 import { Button } from "../ui/Button";
 import Link from "next/link";
 import { useRef } from "react";
@@ -105,14 +105,13 @@ export function Hero() {
            
            {/* The Image (Pops out of the top, permanently B&W) */}
            <div className="relative z-10 w-[115%] md:w-[120%] h-full flex items-end justify-center pointer-events-none">
-             {/* eslint-disable-next-line @next/next/no-img-element */}
-             <img 
+             <Image 
                src="/rupesh.png" 
                alt="Rupesh Saha" 
+               width={768}
+               height={1024}
+               priority
                className="w-full h-auto object-contain object-bottom grayscale contrast-125"
-               onError={(e) => {
-                 e.currentTarget.style.display = 'none';
-               }}
              />
            </div>
         </div>
