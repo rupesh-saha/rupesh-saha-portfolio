@@ -16,7 +16,7 @@ export function Education() {
       id: 1,
       degree: "B.Sc. (Engineering), Computer Science & Engineering",
       institution: "BRAC University",
-      period: "Apr 2025 - Present",
+      period: "2025 - Present",
       description: "Focusing on Full-Stack Web Development in Year 1. Planning to dive into Python, DSA, and AI/ML from Year 2. Actively building real-world projects and preparing for hackathons.",
       award: null,
     },
@@ -40,7 +40,7 @@ export function Education() {
 
   useGSAP(() => {
     // Animate the timeline line drawing down
-    gsap.fromTo(".timeline-line", 
+    gsap.fromTo(".timeline-line",
       { height: "0%" },
       {
         height: "100%",
@@ -88,13 +88,13 @@ export function Education() {
 
   return (
     <section id="education" ref={container} className="py-24 bg-primary-teal text-white neo-border-y border-y-4 border-border-ink relative overflow-hidden">
-      
+
       {/* Background Logos */}
       <div className="absolute top-[5%] -right-[5%] opacity-[0.07] pointer-events-none select-none grayscale rotate-[-15deg] w-[300px] md:w-[500px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/bracu.svg" alt="BRAC University" className="w-full h-auto" />
       </div>
-      
+
       <div className="absolute top-[40%] -left-[5%] opacity-[0.07] pointer-events-none select-none grayscale rotate-[10deg] w-[250px] md:w-[400px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/pearson.svg" alt="Pearson" className="w-full h-auto" />
@@ -112,21 +112,21 @@ export function Education() {
 
       <div className="container mx-auto px-4 max-w-4xl relative z-10">
         <h2 className="text-5xl md:text-7xl font-black uppercase mb-16 text-center text-paper" style={{ textShadow: '4px 4px 0px #000' }}>Education & Awards</h2>
-        
+
         {/* Changed from pseudo element before: to a dedicated div for GSAP animation */}
         <div className="timeline-container space-y-8 relative">
-          
+
           {/* The animated line */}
           <div className="timeline-line absolute left-5 md:left-1/2 -ml-0.5 md:-ml-0.5 top-0 w-1 bg-border-ink origin-top z-0"></div>
-          
+
           {educations.map((edu, idx) => (
             <div key={edu.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group z-10">
-              
+
               {/* Timeline Icon / Dot */}
               <div className="edu-dot flex items-center justify-center w-10 h-10 rounded-none neo-border bg-accent-mint shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-border-ink shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 font-black relative z-20">
                 {idx + 1}
               </div>
-              
+
               {/* Card */}
               <Card className="edu-card w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-paper text-border-ink p-6 hover:-translate-y-2 transition-transform duration-300">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-4">
@@ -143,7 +143,7 @@ export function Education() {
                   </div>
                 )}
               </Card>
-              
+
             </div>
           ))}
 
