@@ -108,7 +108,7 @@ export function Contact() {
               <div className="bg-accent-mint text-border-ink p-12 neo-border neo-shadow flex flex-col items-center justify-center text-center h-full min-h-[400px]">
                 <h3 className="text-5xl md:text-7xl font-black uppercase mb-6">Message Sent!</h3>
                 <p className="text-xl md:text-2xl font-bold font-mono">I'll get back to you as soon as possible.</p>
-                <button 
+                <button
                   onClick={() => setStatus('idle')}
                   className="mt-12 border-b-4 border-border-ink text-xl font-black uppercase hover:text-white transition-colors"
                 >
@@ -130,7 +130,7 @@ export function Contact() {
                     type="text"
                     id="name"
                     value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Peter Schmeichel*"
                     required
                     className="w-full bg-transparent border-0 border-b-[6px] border-paper focus:border-accent-mint text-2xl md:text-5xl font-black py-4 focus:outline-none focus:ring-0 placeholder:text-white/20 transition-colors rounded-none"
@@ -143,7 +143,7 @@ export function Contact() {
                     type="email"
                     id="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="peter@example.com*"
                     required
                     className="w-full bg-transparent border-0 border-b-[6px] border-paper focus:border-accent-mint text-2xl md:text-5xl font-black py-4 focus:outline-none focus:ring-0 placeholder:text-white/20 transition-colors rounded-none"
@@ -155,7 +155,7 @@ export function Contact() {
                   <textarea
                     id="message"
                     value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Hello Rupesh, I have a crazy idea...*"
                     rows={3}
                     required
@@ -164,8 +164,8 @@ export function Contact() {
                 </div>
 
                 <div className="contact-field pt-8">
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     disabled={status === 'submitting'}
                     className="w-full bg-accent-mint text-border-ink text-2xl md:text-4xl font-black uppercase py-4 px-4 md:py-8 md:px-8 flex items-center justify-between hover:bg-paper transition-colors neo-border neo-shadow group/btn disabled:opacity-50 disabled:cursor-not-allowed"
                   >
@@ -184,10 +184,10 @@ export function Contact() {
 
             <div className="contact-info-block bg-paper text-border-ink p-8 neo-border shadow-[8px_8px_0_rgba(0,0,0,1)] -rotate-2 hover:rotate-0 transition-transform">
               <h3 className="text-xl font-bold uppercase mb-4 border-b-4 border-border-ink pb-2">Direct Contact</h3>
-              <a href={`mailto:${siteConfig.email}`} className="block text-xl md:text-2xl font-black mb-1 hover:text-primary-teal transition-colors break-all">
+              <a href={`mailto:${siteConfig.email}`} className="block text-[15px] xl:text-2xl font-extrabold mb-1 hover:text-primary-teal transition-colors">
                 {siteConfig.email}
               </a>
-              <a href={`mailto:${siteConfig.universityEmail}`} className="block text-lg font-bold mb-4 hover:text-primary-teal transition-colors break-all opacity-80">
+              <a href={`mailto:${siteConfig.universityEmail}`} className="block text-sm xl:text-base font-bold mb-4 hover:text-primary-teal transition-colors opacity-80">
                 {siteConfig.universityEmail}
               </a>
               <a href={`tel:${siteConfig.phone}`} className="block text-xl font-bold font-mono hover:text-primary-teal transition-colors">
