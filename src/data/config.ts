@@ -4,7 +4,7 @@ export const siteConfig = {
   email: "saharupesh291@gmail.com",
   universityEmail: "rupesh.saha@g.bracu.ac.bd",
   // Phone and WhatsApp are handled via ObfuscatedLink to prevent scraping
-  resumeUrl: "/resume.pdf", // Placeholder
+  resumeUrl: "https://drive.google.com/file/d/1eFeEtj3z5xh_sX8IpmeXHr-yGm88Cj__/view",
   socials: {
     github: "https://github.com/rupesh-saha",
     linkedin: "https://www.linkedin.com/in/rupesh-saha/",

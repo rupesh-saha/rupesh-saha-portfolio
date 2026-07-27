@@ -79,8 +79,11 @@ export function Projects() {
                      )}
                      
                      {/* Overlay tags */}
-                     <div className="absolute top-4 left-4 hidden md:flex gap-2">
-                       {project.techStack.slice(0, 2).map(tech => (
+                     <div className="absolute top-4 left-4 hidden md:flex gap-2 flex-wrap">
+                       <span className="font-mono text-sm neo-border px-3 py-1 bg-[#ffb703] text-border-ink font-bold shadow-[2px_2px_0_rgba(0,0,0,1)]">
+                         {project.focus}
+                       </span>
+                       {project.techStack.slice(0, 1).map(tech => (
                          <span key={tech} className="font-mono text-sm neo-border px-3 py-1 bg-paper text-border-ink font-bold shadow-[2px_2px_0_rgba(0,0,0,1)]">
                            {tech}
                          </span>
@@ -94,7 +97,7 @@ export function Projects() {
                       {project.name}
                     </h3>
                     
-                    <p className={`font-body text-lg md:text-xl mb-10 ${textColor === 'text-white' ? 'opacity-90' : 'opacity-80'}`}>
+                    <p className={`font-body text-lg md:text-xl mb-10 whitespace-pre-line ${textColor === 'text-white' ? 'opacity-90' : 'opacity-80'}`}>
                       {project.description}
                     </p>
                     
