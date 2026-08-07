@@ -84,16 +84,16 @@ export function Preloader() {
             </motion.p>
           </div>
 
-          <div className="relative z-10 flex flex-col items-center justify-center min-h-[160px]">
+          <div className="relative z-10 flex flex-col items-center justify-center min-h-[160px] w-full">
             {/* The greeting text sliding up */}
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="wait">
               <motion.h1
                 key={index}
-                initial={{ y: 80, opacity: 0 }}
+                initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -80, opacity: 0 }}
-                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-paper whitespace-nowrap"
+                exit={{ y: -40, opacity: 0 }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
+                className="absolute text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-paper whitespace-nowrap"
               >
                 {greetings[index]}
               </motion.h1>

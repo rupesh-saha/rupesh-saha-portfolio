@@ -48,7 +48,7 @@ export function Skills() {
             <h3 className="text-3xl font-black uppercase mb-4">Backend & Cloud</h3>
             <p className="font-mono text-sm md:text-base opacity-90 mb-4">Building robust APIs and managing seamless deployments.</p>
             <div className="flex flex-wrap gap-2 mt-auto">
-              {['Node.js', 'Express.js', 'MongoDB', 'JWT', 'Firebase', 'Google Cloud', 'Cloudflare', 'Vercel', 'Netlify', 'Render'].map(skill => (
+              {['Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'MongoDB', 'JWT', 'Firebase', 'Google Cloud', 'Cloudflare', 'Vercel', 'Netlify', 'Render'].map(skill => (
                 <span key={skill} className="px-2 py-1 text-xs neo-border bg-paper text-black font-bold font-mono">{skill}</span>
               ))}
             </div>
