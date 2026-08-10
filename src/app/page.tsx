@@ -5,6 +5,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
 import { Projects } from "@/components/sections/Projects";
 import { Contact } from "@/components/sections/Contact";
+import { FAQ } from "@/components/sections/FAQ";
 import { Footer } from "@/components/sections/Footer";
 import { Preloader } from "@/components/ui/Preloader";
 
@@ -50,6 +51,7 @@ export default function Home() {
             <Skills />
             <Education />
             <Projects />
+            <FAQ />
             <Contact />
           </main>
           <Footer />
