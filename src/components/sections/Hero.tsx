@@ -73,7 +73,7 @@ export function Hero() {
       <div className="flex-grow flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 py-6 md:py-16 px-6 md:px-16 relative">
         
         {/* LEFT SIDE: Typography */}
-        <div className="hero-text w-full md:w-[55%] flex flex-col justify-center relative z-20 order-1">
+        <div className="hero-text w-full md:w-[55%] flex flex-col justify-center relative z-20 order-2 md:order-1 mt-6 md:mt-0">
         <p className="font-mono text-lg md:text-xl font-bold text-border-ink/70 mb-4">
           Hi, my name is Rupesh Saha.
         </p>
@@ -95,10 +95,10 @@ export function Hero() {
       </div>
 
       {/* RIGHT SIDE: Floating Avatar */}
-      <div className="w-full md:w-[45%] flex items-center justify-center relative order-2 h-[350px] md:h-auto mt-8 md:mt-0">
+      <div className="w-full md:w-[45%] flex items-center justify-center relative order-1 md:order-2 h-[380px] md:h-auto mt-2 md:mt-0">
         
         {/* The Frame - Simple Pop-Out Design */}
-        <div className="relative w-[280px] h-[350px] md:w-[350px] md:h-[450px] flex items-end justify-center group mt-4 md:mt-8">
+        <div className="relative w-[280px] h-[350px] md:w-[350px] md:h-[450px] flex items-end justify-center group mt-2 md:mt-8">
            
            {/* Solid Background Shape */}
            <div className="absolute bottom-0 w-full h-[80%] md:h-[85%] bg-[#2c7599] border-[6px] border-border-ink shadow-[16px_16px_0_rgba(0,0,0,1)] rounded-[40px]"></div>
