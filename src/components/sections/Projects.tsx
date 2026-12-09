@@ -1,5 +1,7 @@
 "use client";
 
+import { ClientProjects } from "./ClientProjects";
+import Image from "next/image";
 import { projects } from "@/data/projects";
 import { Card } from "../ui/Card";
 import { Button } from "../ui/Button";
@@ -16,8 +18,8 @@ export function Projects() {
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    const cards = gsap.utils.toArray(".project-card");
-    cards.forEach((card: any) => {
+    const cards = gsap.utils.toArray<HTMLElement>(".project-card");
+    cards.forEach((card) => {
       gsap.from(card, {
         scrollTrigger: {
           trigger: card,
@@ -43,14 +45,16 @@ export function Projects() {
   ];
 
   return (
-    <section id="projects" ref={container} className="py-24 md:py-32 bg-paper neo-border-y border-y-4 border-border-ink overflow-hidden">
+    <section id="projects" ref={container} className="py-12 md:py-16 xl:py-32 bg-paper neo-border-y border-y-4 border-border-ink overflow-clip">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="mb-20 flex flex-col items-center">
-          <h2 className="text-[12vw] md:text-[8vw] font-black uppercase leading-none text-center">Selected</h2>
-          <h2 className="text-[12vw] md:text-[8vw] font-black uppercase leading-none text-center text-primary-teal" style={{ textShadow: '4px 4px 0px #000' }}>Works</h2>
-        </div>
-        
-        <div className="flex flex-col gap-12 md:gap-24">
+        <h2 className="mb-7 text-[clamp(1.5rem,8vw,3.25rem)] font-black uppercase leading-tight md:mb-12 xl:mb-20 md:text-center md:text-[8vw] md:leading-none">
+          Selected{" "}
+          <span className="text-primary-teal [text-shadow:1px_1px_0_black] md:block md:[text-shadow:4px_4px_0_black]">Works</span>
+        </h2>
+
+        <ClientProjects />
+
+        <div className="flex flex-col gap-12 md:gap-12 xl:gap-24">
           {projects.map((project, index) => {
             const isEven = index % 2 === 0;
             const bgColor = palette[index % palette.length];
@@ -68,10 +72,9 @@ export function Projects() {
                 <Card className={`relative z-10 flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} p-0 overflow-hidden ${bgColor} ${textColor} hover:-translate-y-2 transition-transform duration-500`}>
                   
                   {/* Image Block */}
-                  <div className="w-full md:w-1/2 h-64 md:h-[500px] bg-border-ink relative overflow-hidden neo-border-b md:neo-border-b-0 md:border-r-[3px] border-border-ink">
+                  <div className="w-full md:w-1/2 aspect-[16/10] md:aspect-auto md:h-auto md:min-h-80 xl:min-h-[500px] bg-border-ink relative overflow-hidden neo-border-b md:neo-border-b-0 md:border-r-[3px] border-border-ink">
                      {project.image ? (
-                       // eslint-disable-next-line @next/next/no-img-element
-                       <img src={project.image} alt={project.name} className="object-cover w-full h-full group-hover:scale-105 group-hover:rotate-1 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
+                       <Image fill sizes="(min-width: 1500px) 660px, (min-width: 768px) 45vw, 90vw"  src={project.image} alt={project.name} className="object-cover w-full h-full group-hover:scale-105 group-hover:rotate-1 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
                      ) : (
                        <div className="w-full h-full flex items-center justify-center opacity-20 transform -rotate-12">
                          <span className="font-black text-6xl uppercase">Preview</span>
@@ -92,18 +95,18 @@ export function Projects() {
                   </div>
                   
                   {/* Content Block */}
-                  <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
-                    <h3 className="text-4xl md:text-6xl font-black uppercase mb-6 leading-none line-clamp-2" style={{ textShadow: textColor === 'text-white' ? '3px 3px 0px rgba(0,0,0,1)' : 'none' }}>
+                  <div className="w-full md:w-1/2 p-4 sm:p-8 md:p-5 lg:p-8 xl:p-12 flex flex-col justify-center">
+                    <h3 className="text-3xl sm:text-4xl md:text-4xl xl:text-6xl font-black uppercase mb-6 leading-none break-words" style={{ textShadow: textColor === 'text-white' ? '3px 3px 0px rgba(0,0,0,1)' : 'none' }}>
                       {project.name}
                     </h3>
                     
-                    <p className={`font-body text-lg md:text-xl mb-10 whitespace-pre-line ${textColor === 'text-white' ? 'opacity-90' : 'opacity-80'}`}>
+                    <p className={`font-body text-base md:text-base xl:text-xl mb-5 xl:mb-10 whitespace-pre-line ${textColor === 'text-white' ? 'opacity-90' : 'opacity-80'}`}>
                       {project.description}
                     </p>
                     
                     <div className="mt-auto">
                       <Link href={`/projects/${project.slug}`} className="inline-block w-full sm:w-auto">
-                        <Button variant="outline" className={`w-full sm:w-auto text-xl py-6 px-8 flex items-center justify-center gap-3 bg-paper text-border-ink ${hoverClass} transition-colors`}>
+                        <Button variant="outline" className={`w-full sm:w-auto text-sm sm:text-base xl:text-xl py-3 xl:py-6 px-3 sm:px-8 flex items-center justify-center gap-3 bg-paper text-border-ink ${hoverClass} transition-colors`}>
                           EXPLORE PROJECT
                           <ArrowUpRight size={28} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </Button>

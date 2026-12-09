@@ -87,7 +87,7 @@ export function Education() {
   }, { scope: container });
 
   return (
-    <section id="education" ref={container} className="py-24 bg-primary-teal text-white neo-border-y border-y-4 border-border-ink relative overflow-hidden">
+    <section id="education" ref={container} className="py-12 md:py-24 bg-primary-teal text-white neo-border-y border-y-4 border-border-ink relative overflow-clip">
 
       {/* Background Logos */}
       <div className="absolute top-[5%] -right-[5%] opacity-[0.07] pointer-events-none select-none grayscale rotate-[-15deg] w-[300px] md:w-[500px]">
@@ -111,7 +111,7 @@ export function Education() {
       </div>
 
       <div className="container mx-auto px-4 max-w-4xl relative z-10">
-        <h2 className="text-5xl md:text-7xl font-black uppercase mb-16 text-center text-paper" style={{ textShadow: '4px 4px 0px #000' }}>Education & Awards</h2>
+        <h2 className="text-3xl sm:text-5xl md:text-7xl font-black uppercase mb-8 md:mb-16 text-center text-paper" style={{ textShadow: '4px 4px 0px #000' }}>Education & Awards</h2>
 
         {/* Changed from pseudo element before: to a dedicated div for GSAP animation */}
         <div className="timeline-container space-y-8 relative">
@@ -128,10 +128,10 @@ export function Education() {
               </div>
 
               {/* Card */}
-              <Card className="edu-card w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-paper text-border-ink p-6 hover:-translate-y-2 transition-transform duration-300">
+              <Card className="edu-card w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-paper text-border-ink p-3 sm:p-6 hover:-translate-y-2 transition-transform duration-300">
                 <div className="flex flex-col md:flex-row md:justify-between md:items-baseline mb-2 gap-4">
                   <h3 className="text-2xl font-black uppercase leading-tight">{edu.institution}</h3>
-                  <span className="font-mono text-sm font-bold bg-primary-teal text-white px-2 py-1 neo-border inline-block w-max shrink-0">
+                  <span className="font-mono text-sm font-bold bg-primary-teal text-white px-2 py-1 neo-border inline-block w-fit max-w-full">
                     {edu.period}
                   </span>
                 </div>

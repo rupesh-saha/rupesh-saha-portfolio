@@ -101,10 +101,10 @@ export function Contact() {
           </h2>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-16 md:gap-24">
+        <div className="flex flex-col xl:flex-row gap-16 xl:gap-24">
 
           {/* Left Column: Massive Form */}
-          <div className="w-full lg:w-2/3 contact-form relative">
+          <div className="w-full xl:w-2/3 contact-form relative">
             {status === 'success' ? (
               <div className="bg-accent-mint text-border-ink p-12 neo-border neo-shadow flex flex-col items-center justify-center text-center h-full min-h-[400px]">
                 <h3 className="text-5xl md:text-7xl font-black uppercase mb-6">Message Sent!</h3>
@@ -134,7 +134,7 @@ export function Contact() {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Peter Schmeichel*"
                     required
-                    className="w-full bg-transparent border-0 border-b-[6px] border-paper focus:border-accent-mint text-2xl md:text-5xl font-black py-4 focus:outline-none focus:ring-0 placeholder:text-white/20 transition-colors rounded-none"
+                    className="w-full bg-transparent border-0 border-b-[6px] border-paper focus:border-accent-mint text-2xl md:text-3xl xl:text-5xl font-black py-4 focus:outline-none focus:ring-0 placeholder:text-white/20 transition-colors rounded-none"
                   />
                 </div>
 
@@ -147,7 +147,7 @@ export function Contact() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="peter@example.com*"
                     required
-                    className="w-full bg-transparent border-0 border-b-[6px] border-paper focus:border-accent-mint text-2xl md:text-5xl font-black py-4 focus:outline-none focus:ring-0 placeholder:text-white/20 transition-colors rounded-none"
+                    className="w-full bg-transparent border-0 border-b-[6px] border-paper focus:border-accent-mint text-2xl md:text-3xl xl:text-5xl font-black py-4 focus:outline-none focus:ring-0 placeholder:text-white/20 transition-colors rounded-none"
                   />
                 </div>
 
@@ -181,7 +181,7 @@ export function Contact() {
           </div>
 
           {/* Right Column: Brutalist Info Blocks */}
-          <div className="w-full lg:w-1/3 contact-info flex flex-col gap-8">
+          <div className="w-full xl:w-1/3 contact-info flex flex-col gap-8">
 
             <div className="contact-info-block bg-paper text-border-ink p-8 neo-border shadow-[8px_8px_0_rgba(0,0,0,1)] -rotate-2 hover:rotate-0 transition-transform">
               <h3 className="text-xl font-bold uppercase mb-4 border-b-4 border-border-ink pb-2">Direct Contact</h3>

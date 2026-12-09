@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects } from "@/data/projects";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/sections/Navbar";
@@ -25,9 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return {
+    alternates: { canonical: `/projects/${project.slug}` },
     title: project.name,
     description: project.description,
     openGraph: {
+      url: `/projects/${project.slug}`,
       title: `${project.name} | Rupesh Saha`,
       description: project.description,
       images: [{ url: project.image || "/og-image.jpg" }],
@@ -51,6 +54,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: project.name,
+        description: project.description,
+        url: `https://rupesh-saha.vercel.app/projects/${project.slug}`,
+        codeRepository: project.githubUrl,
+        creator: { "@type": "Person", "@id": "https://rupesh-saha.vercel.app/#rupesh", name: "Rupesh Saha" },
+        runtimePlatform: "Web",
+        keywords: project.techStack,
+      }).replace(/</g, "\\u003c") }} />
       <Navbar />
       <main className="flex-grow bg-bg-light pt-8 pb-24">
         <div className="container mx-auto px-4 max-w-4xl">
@@ -62,8 +76,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {/* Hero Section */}
           <div className={`w-full h-64 md:h-96 ${project.color} neo-border mb-8 relative overflow-hidden flex items-center justify-center`}>
             {project.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={project.image} alt={project.name} className="object-cover w-full h-full" />
+              <Image fill sizes="(min-width: 896px) 864px, 100vw" preload src={project.image} alt={project.name} className="object-cover w-full h-full" />
             ) : (
               <span className="font-black text-5xl md:text-7xl uppercase opacity-20 transform -rotate-12">Preview</span>
             )}

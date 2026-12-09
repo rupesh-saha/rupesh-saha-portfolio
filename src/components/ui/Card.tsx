@@ -26,11 +26,11 @@ const BentoCard = React.forwardRef<
       "neo-card p-6 flex flex-col justify-between",
       colorClass,
       {
-        'md:col-span-1': colSpan === 1,
-        'md:col-span-2': colSpan === 2,
-        'md:col-span-3': colSpan === 3,
-        'md:row-span-1': rowSpan === 1,
-        'md:row-span-2': rowSpan === 2,
+        'xl:col-span-1': colSpan === 1,
+        'xl:col-span-2': colSpan === 2,
+        'xl:col-span-3': colSpan === 3,
+        'xl:row-span-1': rowSpan === 1,
+        'xl:row-span-2': rowSpan === 2,
       },
       className
     )}

@@ -20,13 +20,15 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const description = "Rupesh Saha is a web developer at Shams Digital and founder of Rootline Lab. Explore his Next.js projects, case studies, and engineering experience.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://rupesh-saha.vercel.app"),
   title: {
     default: "Rupesh Saha | Full-Stack Developer",
     template: "%s | Rupesh Saha",
   },
-  description: "Portfolio of Rupesh Saha, a creative Full-Stack Developer specializing in MERN stack and Next.js. I build bold, high-performance web applications.",
+  description,
   keywords: ["Rupesh Saha", "Full-Stack Developer", "MERN Stack", "Next.js", "React", "Portfolio", "Web Developer", "Creative Developer", "Bangladesh"],
   authors: [{ name: "Rupesh Saha", url: "https://rupesh-saha.vercel.app" }],
   creator: "Rupesh Saha",
@@ -35,11 +37,11 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://rupesh-saha.vercel.app",
     title: "Rupesh Saha | Full-Stack Developer",
-    description: "Portfolio of Rupesh Saha, a creative Full-Stack Developer specializing in MERN stack and Next.js.",
+    description,
     siteName: "Rupesh Saha Portfolio",
     images: [
       {
-        url: "/og-image.jpg", // Make sure to add an og-image.jpg to public/
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Rupesh Saha Portfolio",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Rupesh Saha | Full-Stack Developer",
-    description: "Portfolio of Rupesh Saha, a creative Full-Stack Developer specializing in MERN stack and Next.js.",
+    description,
     images: ["/og-image.jpg"],
   },
   robots: {

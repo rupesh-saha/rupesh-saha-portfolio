@@ -1,74 +1,10 @@
-"use client";
+import { HelpCircle, Plus } from "lucide-react";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, HelpCircle } from "lucide-react";
-
-interface FAQItemProps {
-  question: string;
-  answer: string;
-  isOpen: boolean;
-  onClick: () => void;
-  index: number;
-}
-
-const FAQItem = ({ question, answer, isOpen, onClick, index }: FAQItemProps) => {
-  const colors = [
-    "bg-[var(--color-bg-light)]",
-    "bg-[var(--color-accent-mint)]",
-    "bg-[var(--color-flame)] text-[var(--color-paper)]",
-    "bg-[var(--color-primary-teal)] text-[var(--color-paper)]",
-  ];
-  
-  const bgColor = colors[index % colors.length];
-  const isDarkText = index % colors.length < 2;
-
-  return (
-    <motion.div 
-      className={`neo-border neo-shadow mb-6 overflow-hidden ${bgColor}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-    >
-      <button
-        onClick={onClick}
-        className="w-full flex items-center justify-between p-5 md:p-6 text-left cursor-pointer transition-colors focus:outline-none"
-      >
-        <h3 className={`text-xl md:text-2xl font-bold font-heading ${isDarkText ? 'text-[var(--color-border-ink)]' : 'text-white'}`}>
-          {question}
-        </h3>
-        <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          className={`flex-shrink-0 ml-4 p-2 rounded-full border-2 border-current`}
-        >
-          {isOpen ? <Minus size={24} /> : <Plus size={24} />}
-        </motion.div>
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          >
-            <div className={`p-5 md:p-6 pt-0 text-lg ${isDarkText ? 'text-gray-800' : 'text-gray-100'} font-medium border-t-2 border-current/20`}>
-              {answer}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
-
-export const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const faqs = [
+const faqs = [
+    {
+      question: "Where does Rupesh Saha work?",
+      answer: "Rupesh Saha is a web developer at Shams Digital and the founder and Director of Software Engineering at Rootline Lab."
+    },
     {
       question: "Are you available for freelance work or internships?",
       answer: "I am currently a Year 2 CSE undergraduate at BRAC University, but I am always open to exciting freelance projects, part-time roles, or internships. If you have a project in mind or a position open, I'd love to connect!"
@@ -91,52 +27,24 @@ export const FAQ = () => {
     }
   ];
 
+export function FAQ() {
+  const colors = ["bg-bg-light", "bg-accent-mint", "bg-paper", "bg-primary-dark text-white"];
   return (
-    <section id="faq" className="w-full py-20 px-4 md:px-8 bg-grid relative overflow-hidden border-b-4 border-border-ink">
-      <div className="max-w-4xl mx-auto relative z-10">
-        
-        <div className="flex items-center gap-4 mb-12">
-          <motion.div 
-            className="w-16 h-16 bg-[var(--color-primary-teal)] neo-border neo-shadow flex items-center justify-center transform -rotate-6"
-            whileHover={{ rotate: 0, scale: 1.1 }}
-          >
-            <HelpCircle size={32} className="text-white" strokeWidth={2.5} />
-          </motion.div>
-          <div>
-            <h2 className="text-4xl md:text-6xl font-black uppercase text-[var(--color-border-ink)] tracking-tighter" style={{ textShadow: "3px 3px 0px var(--color-bg-light)" }}>
-              F.A.Q
-            </h2>
-            <p className="text-xl font-bold uppercase text-[var(--color-primary-dark)]">
-              Frequently Asked Questions
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2">
-          {faqs.map((faq, index) => (
-            <FAQItem
-              key={index}
-              index={index}
-              question={faq.question}
-              answer={faq.answer}
-              isOpen={openIndex === index}
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            />
-          ))}
-        </div>
+    <section id="faq" className="bg-grid border-b-4 border-border-ink px-4 py-20 md:px-8">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-10 flex items-center gap-4 text-3xl font-black uppercase md:text-5xl">
+          <HelpCircle aria-hidden="true" className="shrink-0" /> Frequently asked questions
+        </h2>
+        {faqs.map(({ question, answer }, index) => (
+          <details key={question} name="portfolio-faq" open={index === 0} className={`group neo-border neo-shadow mb-6 ${colors[index % colors.length]}`}>
+            <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 text-xl font-bold md:p-6">
+              {question}
+              <Plus aria-hidden="true" className="shrink-0 group-open:rotate-45" />
+            </summary>
+            <p className="px-5 pb-5 text-lg md:px-6">{answer}</p>
+          </details>
+        ))}
       </div>
-      
-      {/* Decorative background shapes for Neo-Brutalism */}
-      <motion.div 
-        className="absolute top-10 right-[5%] w-20 h-20 bg-[var(--color-flame)] rounded-full border-4 border-black neo-shadow z-0 hidden md:block"
-        animate={{ y: [0, 20, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div 
-        className="absolute bottom-20 left-[2%] w-24 h-24 bg-[var(--color-accent-mint)] border-4 border-black neo-shadow z-0 hidden lg:block transform rotate-12"
-        animate={{ rotate: [12, -12, 12] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
     </section>
   );
-};
+}
